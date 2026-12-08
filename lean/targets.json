@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-062923-C9B0-BergmanQuestion15ContractedSemigroupPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(F\\) be a field of characteristic zero, \\(S\\) a commutative semigroup with absorbing zero, \\(X\\subseteq S\\) a finite subset, and \\(n\\ge 1\\) an integer. Suppose the map \\(x\\mapsto x^n\\) is injective on \\(X\\) and \\(x^n\\ne 0\\) for every nonzero \\(x\\in X\\). Must every nonzero \\(w\\in\\operatorname{span}_F\\{\\delta(x):x\\in X\\}\\subseteq F_0S\\) satisfy \\(w^n\\ne 0\\)?",
+          "title": "Bergman’s Question 15 on powers in contracted semigroup algebras",
+          "value": "The question tests whether distinct nonzero powers of selected basis elements prevent a nonzero linear combination from having zero power. Bergman observed that an affirmative answer, together with Lemma 3, would imply an affirmative answer to his Question 11 on the cardinalities of iterated product sets."
+        },
+        "zh": {
+          "statement": "设 \\(F\\) 是特征零域，\\(S\\) 是带吸收零元的交换半群，\\(X\\subseteq S\\) 是有限子集，\\(n\\ge 1\\) 是整数。假设映射 \\(x\\mapsto x^n\\) 在 \\(X\\) 上单射，且对每个非零 \\(x\\in X\\) 均有 \\(x^n\\ne 0\\)。在缩减半群代数 \\(F_0S\\) 中，每个非零 \\(w\\in\\operatorname{span}_F\\{\\delta(x):x\\in X\\}\\subseteq F_0S\\) 是否都满足 \\(w^n\\ne 0\\)？",
+          "title": "Bergman《Thoughts on Eggert’s Conjecture》第 15 问：缩减半群代数中的幂",
+          "value": "此问考察一组基元素的幂互异且非零时，其非零线性组合的幂是否仍必为非零。Bergman 指出，肯定答案结合引理 3，可推出第 11 问中关于迭代乘积集基数的肯定答案。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George M. Bergman"
+        ],
+        "locator": "§4, Question 15, printed p. 6 (PDF p. 6), immediately after Example 14. The definition of the contracted semigroup algebra is in §3, p. 4.",
+        "path": "README.md",
+        "prior_credit": "George M. Bergman posed Question 15. Example 14 in his paper uses positive characteristic. TrureTuring’s PR #15190, linked to issue #15095, supplies the characteristic-zero counterexample and its Lean proof. The counterexample uses the complex field, a 59-element commutative semigroup with absorbing zero, three selected generators and exponent six. The fixed declaration is D5.S0.Certificates.Algebra.BergmanQuestion15Refutation.result at 6a75e45ffa17e072af804ba14016546336421869. Earlier priority is unverified.",
+        "revision": "f65cd4394d60c7aa0b63f479bf040f50d7ac205c",
+        "sha256": "72b52a03a0e3cebfd9ac5dc6ffcbddec129944b623565fac9fce590d68937bec"
+      },
+      "state": "preparing",
+      "target_digest": "3c1aa438b15f36851307a75770acf481247cc95a2dc766cd4d62699222fe49c6"
+    }
+  }
 }
