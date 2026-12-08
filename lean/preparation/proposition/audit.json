@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A nonunital or infinite S is allowed. X can be empty, and 0 may belong to X.",
+      "clause": "semigroup-field-and-subset",
+      "conclusion": "These are the carriers and starting assumptions for the nonvanishing implication.",
+      "definitions": "SemigroupWithZero supplies associativity and both absorption identities. IsMulCommutative supplies commutativity, and Set S describes arbitrary subsets.",
+      "dependencies": "Bergman §3 defines zero and §4 Question 15 gives all three domain conditions. Mathlib supplies their Lean class and set definitions.",
+      "hypotheses": "CharZero restricts the field, and X.Finite restricts the subset. Neither S nor F has any finiteness condition.",
+      "nonvacuity": "The field ℂ, the 59-element semigroup in the pinned Lean file, and its three selected generators satisfy these conditions.",
+      "quantifiers": "The statement ranges over S and F with the stated structure and every finite subset X of S.",
+      "scope_and_credit": "George M. Bergman states these conditions in both arXiv versions. Example 14 uses positive characteristic, while Question 15 specifies characteristic zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 0 represents exponent one. There is no need for an identity or a zeroth power.",
+      "clause": "positive-exponent",
+      "conclusion": "The power functions used in both assumptions and in the conclusion are the usual positive powers.",
+      "definitions": "The base case gives one copy of a. The successor step appends one copy, so induction gives the specified number of factors.",
+      "dependencies": "The positive exponent in Question 15 and the products convention of §3 match this recursive definition.",
+      "hypotheses": "Associativity of S and the associative multiplication induced on the contracted algebra make the chosen parenthesization valid.",
+      "nonvacuity": "For the characteristic-zero counterexample, k = 5 gives exponent six.",
+      "quantifiers": "Each quantified k in ℕ picks the positive integer n = k + 1, for both x in S and w in the algebra.",
+      "scope_and_credit": "Bergman's question quantifies over every positive exponent. The later complex example selects one exponent for a disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assumption still applies to pairs containing 0 when 0 belongs to X. Empty and singleton sets satisfy pairwise injectivity.",
+      "clause": "injectivity-on-X",
+      "conclusion": "The images of distinct selected elements under the power map are distinct.",
+      "definitions": "Set.InjOn restricts the power map on the whole set X. The codomain is S.",
+      "dependencies": "Section 4, Question 15 says one-to-one on X. Set.InjOn is its direct rendering in Mathlib.",
+      "hypotheses": "The assumption applies at the same k that indexes the other hypothesis and sought conclusion.",
+      "nonvacuity": "For the three selected generators in the pinned instance, the power images are the distinct classes A, B and C.",
+      "quantifiers": "For any s and t belonging to X, equality of their k+1 powers implies s = t.",
+      "scope_and_credit": "The same hypothesis appears in Question 11, whose conclusion concerns sizes of product sets and is a distinct question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If 0 belongs to X, it powers to 0 and is permitted. If 0 is absent, injectivity alone would allow a nonzero element to power to 0.",
+      "clause": "nonzero-images",
+      "conclusion": "Nonzero chosen basis elements have surviving powers in the contracted algebra.",
+      "definitions": "Both zero tests here use the absorbing zero of S, and the power is computed in S.",
+      "dependencies": "Question 15 explicitly requires that the power map take no nonzero element of X to 0.",
+      "hypotheses": "An image of zero is prohibited for each nonzero member independently of injectivity.",
+      "nonvacuity": "The three sixth powers in the pinned example are all nonzero in S.",
+      "quantifiers": "Every s in X satisfies the asserted implication from s ≠ 0.",
+      "scope_and_credit": "This is Bergman's second semigroup power condition and is retained in the formal negation proved by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A basis product with st = 0 vanishes. There is no vector indexed by 0. Infinite S still yields the direct sum because vectors have finite support.",
+      "clause": "contracted-algebra",
+      "conclusion": "The construction gives the algebra from §3. On triples of basis vectors both associations are delta of the same product in S, and trilinearity extends equality to all vectors.",
+      "definitions": "Finsupp is the free F-vector space on that subtype. Delta sends zero to the zero vector and each nonzero s to its unit basis vector. The two Finsupp.llift applications implement the bilinear basis rule.",
+      "dependencies": "The source definition is in §3, printed page 4. The Lean construction uses the Mathlib Finsupp linear lifting and zero/single operations.",
+      "hypotheses": "Multiplication of two basis vectors is defined using the given semigroup multiplication and delta. Absorption in S ensures the rule extends to products with delta 0.",
+      "nonvacuity": "The 59-element semigroup example yields 58 independent basis vectors over ℂ.",
+      "quantifiers": "The basis is indexed by all s ≠ 0 and each algebra vector has finite support. The multiplication acts on every pair of such vectors.",
+      "scope_and_credit": "Bergman uses the contracted semigroup algebra in §3 and returns to it in Question 15. No dimension bound or nilpotence premise is imposed on it here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero in X contributes only the zero vector. For the empty set and the set containing only zero, the nonzero-vector premise has no instances.",
+      "clause": "span-and-nonvanishing",
+      "conclusion": "The exact affirmative assertion is that w to the same exponent is nonzero, so a witness with w ≠ 0 and w^(k+1) = 0 negates it.",
+      "definitions": "The image of X under delta supplies the generators and Submodule.span F forms their linear span in the contracted vector space.",
+      "dependencies": "Question 15 gives the span and its proposed nonvanishing in §4. Mathlib supplies Submodule.span and the target defines the algebra power.",
+      "hypotheses": "Membership in that span and w ≠ 0 are both required before asserting nonvanishing.",
+      "nonvacuity": "In the later example, the vector δ(1) + ζδ(2) + ζ²δ(3) is in the span and has first coordinate 1. Its sixth power is zero.",
+      "quantifiers": "For each admissible choice and exponent, every w in the indicated span is subject to the implication.",
+      "scope_and_credit": "Bergman posed the affirmative assertion. TrureTuring PR #15190 provides the later negative answer using the fixed declaration result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8bca563942546e530144cf04677e24e3fe9fe41e0a07946813e26ad34b9711f",
+  "repository": "lean4human/L4H-20261208-062923-C9B0-BergmanQuestion15ContractedSemigroupPowers",
+  "reviewer_operation": "site-review-1nZ6sFlkN9GDgpuPf-y2O1ptXQZcrTZZVRneq0RhlQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen exposition and Lean target preserve every condition of the original Question 15: the commutative semigroup with absorbing zero, finite X, positive exponent, injectivity on all of X, nonvanishing of the power on its nonzero elements, and characteristic-zero field. The two linear lifts realize §3's contracted algebra, so the final implication lives in the same span and has the same nonvanishing conclusion. Associativity of the induced product follows by applying the semigroup relation to basis triples and extending linearly. The printed Question 15 agrees across v1, v2 and the author’s final preprint. The preceding Example 14 uses positive characteristic and motivates the question. The paper's implication to Question 11 is in the affirmative direction, and the later negative example directly addresses the original assertion.",
+  "source_digest": "72b52a03a0e3cebfd9ac5dc6ffcbddec129944b623565fac9fce590d68937bec",
+  "target_id": "proposition"
+}
