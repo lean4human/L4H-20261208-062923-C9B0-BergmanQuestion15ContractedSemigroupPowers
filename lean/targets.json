@@ -24,6 +24,30 @@
           "value": "此问考察一组基元素的幂互异且非零时，其非零线性组合的幂是否仍必为非零。Bergman 指出，肯定答案结合引理 3，可推出第 11 问中关于迭代乘积集基数的肯定答案。"
         }
       },
+      "review": {
+        "boundary_cases": "X can contain zero or be empty, delta(0) is the zero vector, and k = 0 encodes exponent one. Neither a multiplicative identity nor a zeroth power is needed.",
+        "correspondence": {
+          "conclusion": "At the same exponent, every nonzero element of the F-span of the contracted images of X has nonzero power.",
+          "correspondence": "Use the direct sum basis of the paper to identify a vector with its finitely supported coefficients. The product agrees on each pair of basis vectors and extends by bilinearity. Induction on k identifies its recursive powers with exponent n = k + 1. Taking the span of the delta image identifies the original test subspace.",
+          "definitions": "The contracted algebra is the finitely supported F-valued function space on the nonzero elements of S. The basis product sends (s,t) to delta(st), and it extends bilinearly using the two linear lifts.",
+          "hypotheses": "S is a commutative semigroup with absorbing zero, F has characteristic zero, X is finite, and the positive n-th power map is injective on X and nonzero at each nonzero member.",
+          "reviewer": "site-review-1nZ6sFlkN9GDgpuPf-y2O1ptXQZcrTZZVRneq0RhlQU",
+          "scope": "This is the original commutative Question 15. Question 11 concerns product-set cardinalities, Questions 16 through 18 concern dimension bounds, Question 19 changes hypotheses, and Question 23 concerns an annihilator quotient.",
+          "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, §4, Question 15, printed and PDF page 6 in arXiv:1206.0326v2, directly after Example 14. The contracted algebra is defined in §3, page 4."
+        },
+        "dependencies": "The original question and algebra definition come from Bergman §4 and §3. The target uses Mathlib Finsupp span and linear maps. The fixed upstream theorem result supplies the later full negation.",
+        "domains": "The target quantifies Type-level semigroups and fields, allows arbitrary infinite carriers and requires only X to be finite. The counterexample uses the small Lean types Model and ℂ, so it also refutes the ordinary statement with arbitrary carrier sizes.",
+        "evidence": {
+          "audit_sha256": "b867138fa819af38af608b40191bba6ef1c0db8dfa6387ab374b1cea6da29c3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8bca563942546e530144cf04677e24e3fe9fe41e0a07946813e26ad34b9711f"
+        },
+        "nonvacuity": "The fixed counterexample has three selected generators with distinct nonzero sixth powers and explicitly produces a nonzero span vector with vanishing sixth power.",
+        "preparer": "site-publication-f65cd4394d60c7aa0b63f479bf040f50d7ac205c",
+        "reviewer": "site-review-1nZ6sFlkN9GDgpuPf-y2O1ptXQZcrTZZVRneq0RhlQU",
+        "source_sha256": "72b52a03a0e3cebfd9ac5dc6ffcbddec129944b623565fac9fce590d68937bec",
+        "target_digest": "3c1aa438b15f36851307a75770acf481247cc95a2dc766cd4d62699222fe49c6"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "f65cd4394d60c7aa0b63f479bf040f50d7ac205c",
         "sha256": "72b52a03a0e3cebfd9ac5dc6ffcbddec129944b623565fac9fce590d68937bec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c1aa438b15f36851307a75770acf481247cc95a2dc766cd4d62699222fe49c6"
     }
   }
