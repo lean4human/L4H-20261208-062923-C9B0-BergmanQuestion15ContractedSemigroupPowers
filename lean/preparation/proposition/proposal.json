@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(F\\) be a field of characteristic zero, \\(S\\) a commutative semigroup with absorbing zero, \\(X\\subseteq S\\) a finite subset",
+      "id": "semigroup-field-and-subset",
+      "lean_fragment": "∀ (S : Type) [SemigroupWithZero S] [IsMulCommutative S]\n    (F : Type) [Field F] [CharZero F] (X : Set S), X.Finite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Powers with \\(n\\ge 1\\) are products of \\(n\\) copies of the element.",
+      "id": "positive-exponent",
+      "lean_fragment": "def bergmanQuestion15PositivePower {A : Type*} [Mul A] (a : A) : ℕ → A\n  | 0 => a\n  | k + 1 => bergmanQuestion15PositivePower a k * a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the map \\(x\\mapsto x^n\\) is injective on \\(X\\)",
+      "id": "injectivity-on-X",
+      "lean_fragment": "Set.InjOn (fun s => bergmanQuestion15PositivePower s k) X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and \\(x^n\\ne 0\\) for every nonzero \\(x\\in X\\).",
+      "id": "nonzero-images",
+      "lean_fragment": "(∀ s ∈ X, s ≠ 0 → bergmanQuestion15PositivePower s k ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The contracted semigroup algebra \\(F_0S\\) has basis \\(\\{\\delta(s):s\\in S\\setminus\\{0\\}\\}\\). Put \\(\\delta(0)=0\\) and extend \\(\\delta(s)\\delta(t)=\\delta(st)\\) bilinearly.",
+      "id": "contracted-algebra",
+      "lean_fragment": "abbrev BergmanQuestion15Contracted (F S : Type*) [Zero F] [Zero S] :=\n  {s : S // s ≠ 0} →₀ F\n\n/-- The absorbing zero of the semigroup maps to the zero vector. -/\nnoncomputable def bergmanQuestion15Delta (F S : Type*) [Field F] [Zero S]\n    (s : S) : BergmanQuestion15Contracted F S := by\n  classical\n  exact if h : s = 0 then 0 else Finsupp.single ⟨s, h⟩ 1\n\n/-- The basis products are the contracted images of semigroup products. -/\nnoncomputable def bergmanQuestion15Product (F S : Type*) [Field F] [Zero S] [Mul S] :\n    BergmanQuestion15Contracted F S →ₗ[F]\n      BergmanQuestion15Contracted F S →ₗ[F] BergmanQuestion15Contracted F S :=\n  Finsupp.llift (S := F) (R := F) (X := {s : S // s ≠ 0})\n    (M := BergmanQuestion15Contracted F S →ₗ[F] BergmanQuestion15Contracted F S) (fun s =>\n      Finsupp.llift (S := F) (R := F) (X := {s : S // s ≠ 0})\n        (M := BergmanQuestion15Contracted F S) (fun t =>\n          bergmanQuestion15Delta F S (s.val * t.val)))\n\nnoncomputable instance bergmanQuestion15Mul (F S : Type*) [Field F] [Zero S] [Mul S] :\n    Mul (BergmanQuestion15Contracted F S) :=\n  ⟨fun f g => bergmanQuestion15Product F S f g⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every nonzero \\(w\\in\\operatorname{span}_F\\{\\delta(x):x\\in X\\}\\subseteq F_0S\\) satisfy \\(w^n\\ne 0\\)?",
+      "id": "span-and-nonvanishing",
+      "lean_fragment": "∀ w ∈ Submodule.span F (bergmanQuestion15Delta F S '' X),\n        w ≠ 0 → bergmanQuestion15PositivePower w k ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f65cd4394d60c7aa0b63f479bf040f50d7ac205c",
+  "reading": {
+    "en": {
+      "contribution": "The target records the affirmative assertion in Question 15, with contracted multiplication and the same positive exponent for the hypotheses and the conclusion.",
+      "credit": "George M. Bergman posed the question on 1 June 2012 in arXiv:1206.0326v1. It is also in §4, page 6 of v2 (2 January 2013) and the 2014 work, DOI 10.1090/conm/609/12101. TrureTuring issue #15095 and merged PR #15190 record the later independent characteristic-zero counterexample and Lean proof. Broader historical priority remains unverified.",
+      "motivation": "Bergman asks whether the two semigroup power conditions guarantee nonvanishing on the entire contracted span in characteristic zero. The paper observes that an affirmative answer would imply an affirmative answer to Question 11 via Lemma 3.",
+      "statement": "Let \\(F\\) be a field of characteristic zero, \\(S\\) a commutative semigroup with absorbing zero, \\(X\\subseteq S\\) a finite subset, and \\(n\\ge 1\\) an integer. Suppose the map \\(x\\mapsto x^n\\) is injective on \\(X\\) and \\(x^n\\ne 0\\) for every nonzero \\(x\\in X\\). Must every nonzero \\(w\\in\\operatorname{span}_F\\{\\delta(x):x\\in X\\}\\subseteq F_0S\\) satisfy \\(w^n\\ne 0\\)?",
+      "title": "Bergman’s Question 15 on powers in contracted semigroup algebras"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化第 15 问的肯定命题，显式定义缩减半群代数的乘法，并在假设和结论中使用同一正指数。",
+      "credit": "George M. Bergman 于 2012 年 6 月 1 日在 arXiv:1206.0326v1 提出此问，2013 年 1 月 2 日的 v2 第 4 节第 6 页和 2014 年出版稿均保留此问。TrureTuring 的议题 #15095 和已合并的 PR #15190 给出了后来的特征零反例及 Lean 证明。更早的优先权尚待核实。",
+      "motivation": "Bergman 询问特征零情形下，半群元素的幂满足两个条件时，缩减半群代数的整个张成空间是否也满足非零幂性质。原文指出，肯定答案结合引理 3 可推出第 11 问的肯定答案。",
+      "statement": "设 \\(F\\) 是特征零域，\\(S\\) 是带吸收零元的交换半群，\\(X\\subseteq S\\) 是有限子集，\\(n\\ge 1\\) 是整数。假设映射 \\(x\\mapsto x^n\\) 在 \\(X\\) 上单射，且对每个非零 \\(x\\in X\\) 均有 \\(x^n\\ne 0\\)。在缩减半群代数 \\(F_0S\\) 中，每个非零 \\(w\\in\\operatorname{span}_F\\{\\delta(x):x\\in X\\}\\subseteq F_0S\\) 是否都满足 \\(w^n\\ne 0\\)？",
+      "title": "Bergman《Thoughts on Eggert’s Conjecture》第 15 问：缩减半群代数中的幂"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-062923-C9B0-BergmanQuestion15ContractedSemigroupPowers",
+  "review_scope": {
+    "boundary_cases": "X can contain zero or be empty, delta(0) is the zero vector, and k = 0 encodes exponent one. Neither a multiplicative identity nor a zeroth power is needed.",
+    "correspondence": {
+      "conclusion": "At the same exponent, every nonzero element of the F-span of the contracted images of X has nonzero power.",
+      "correspondence": "Use the direct sum basis of the paper to identify a vector with its finitely supported coefficients. The product agrees on each pair of basis vectors and extends by bilinearity. Induction on k identifies its recursive powers with exponent n = k + 1. Taking the span of the delta image identifies the original test subspace.",
+      "definitions": "The contracted algebra is the finitely supported F-valued function space on the nonzero elements of S. The basis product sends (s,t) to delta(st), and it extends bilinearly using the two linear lifts.",
+      "hypotheses": "S is a commutative semigroup with absorbing zero, F has characteristic zero, X is finite, and the positive n-th power map is injective on X and nonzero at each nonzero member.",
+      "reviewer": "site-review-1nZ6sFlkN9GDgpuPf-y2O1ptXQZcrTZZVRneq0RhlQU",
+      "scope": "This is the original commutative Question 15. Question 11 concerns product-set cardinalities, Questions 16 through 18 concern dimension bounds, Question 19 changes hypotheses, and Question 23 concerns an annihilator quotient.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, §4, Question 15, printed and PDF page 6 in arXiv:1206.0326v2, directly after Example 14. The contracted algebra is defined in §3, page 4."
+    },
+    "dependencies": "The original question and algebra definition come from Bergman §4 and §3. The target uses Mathlib Finsupp span and linear maps. The fixed upstream theorem result supplies the later full negation.",
+    "domains": "The target quantifies Type-level semigroups and fields, allows arbitrary infinite carriers and requires only X to be finite. The counterexample uses the small Lean types Model and ℂ, so it also refutes the ordinary statement with arbitrary carrier sizes.",
+    "nonvacuity": "The fixed counterexample has three selected generators with distinct nonzero sixth powers and explicitly produces a nonzero span vector with vanishing sixth power.",
+    "preparer": "site-publication-f65cd4394d60c7aa0b63f479bf040f50d7ac205c",
+    "reviewer": "site-review-1nZ6sFlkN9GDgpuPf-y2O1ptXQZcrTZZVRneq0RhlQU",
+    "source_sha256": "72b52a03a0e3cebfd9ac5dc6ffcbddec129944b623565fac9fce590d68937bec",
+    "target_digest": "3c1aa438b15f36851307a75770acf481247cc95a2dc766cd4d62699222fe49c6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "§4, Question 15, printed p. 6 (PDF p. 6), immediately after Example 14. The definition of the contracted semigroup algebra is in §3, p. 4.",
+    "path": "README.md",
+    "prior_credit": "George M. Bergman posed Question 15. Example 14 in his paper uses positive characteristic. TrureTuring’s PR #15190, linked to issue #15095, supplies the characteristic-zero counterexample and its Lean proof. The counterexample uses the complex field, a 59-element commutative semigroup with absorbing zero, three selected generators and exponent six. The fixed declaration is D5.S0.Certificates.Algebra.BergmanQuestion15Refutation.result at 6a75e45ffa17e072af804ba14016546336421869. Earlier priority is unverified.",
+    "revision": "f65cd4394d60c7aa0b63f479bf040f50d7ac205c",
+    "sha256": "72b52a03a0e3cebfd9ac5dc6ffcbddec129944b623565fac9fce590d68937bec"
+  },
+  "source_digest": "72b52a03a0e3cebfd9ac5dc6ffcbddec129944b623565fac9fce590d68937bec",
+  "sources": {
+    "README.md": {
+      "sha256": "72b52a03a0e3cebfd9ac5dc6ffcbddec129944b623565fac9fce590d68937bec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Finsupp.LSum\nimport Mathlib.LinearAlgebra.Finsupp.Span\n\nopen scoped IsMulCommutative\n\n/-- The vector space with basis the nonzero elements of the semigroup. -/\nabbrev BergmanQuestion15Contracted (F S : Type*) [Zero F] [Zero S] :=\n  {s : S // s ≠ 0} →₀ F\n\n/-- The absorbing zero of the semigroup maps to the zero vector. -/\nnoncomputable def bergmanQuestion15Delta (F S : Type*) [Field F] [Zero S]\n    (s : S) : BergmanQuestion15Contracted F S := by\n  classical\n  exact if h : s = 0 then 0 else Finsupp.single ⟨s, h⟩ 1\n\n/-- The basis products are the contracted images of semigroup products. -/\nnoncomputable def bergmanQuestion15Product (F S : Type*) [Field F] [Zero S] [Mul S] :\n    BergmanQuestion15Contracted F S →ₗ[F]\n      BergmanQuestion15Contracted F S →ₗ[F] BergmanQuestion15Contracted F S :=\n  Finsupp.llift (S := F) (R := F) (X := {s : S // s ≠ 0})\n    (M := BergmanQuestion15Contracted F S →ₗ[F] BergmanQuestion15Contracted F S) (fun s =>\n      Finsupp.llift (S := F) (R := F) (X := {s : S // s ≠ 0})\n        (M := BergmanQuestion15Contracted F S) (fun t =>\n          bergmanQuestion15Delta F S (s.val * t.val)))\n\nnoncomputable instance bergmanQuestion15Mul (F S : Type*) [Field F] [Zero S] [Mul S] :\n    Mul (BergmanQuestion15Contracted F S) :=\n  ⟨fun f g => bergmanQuestion15Product F S f g⟩\n\n/-- The natural index `k` denotes a product of `k + 1` copies of `a`. -/\ndef bergmanQuestion15PositivePower {A : Type*} [Mul A] (a : A) : ℕ → A\n  | 0 => a\n  | k + 1 => bergmanQuestion15PositivePower a k * a\n\n/-- The affirmative proposition asked in Bergman's Question 15. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [SemigroupWithZero S] [IsMulCommutative S]\n    (F : Type) [Field F] [CharZero F] (X : Set S), X.Finite →\n    ∀ k : ℕ,\n      Set.InjOn (fun s => bergmanQuestion15PositivePower s k) X →\n      (∀ s ∈ X, s ≠ 0 → bergmanQuestion15PositivePower s k ≠ 0) →\n      ∀ w ∈ Submodule.span F (bergmanQuestion15Delta F S '' X),\n        w ≠ 0 → bergmanQuestion15PositivePower w k ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "3c1aa438b15f36851307a75770acf481247cc95a2dc766cd4d62699222fe49c6"
+  },
+  "target_id": "proposition"
+}
